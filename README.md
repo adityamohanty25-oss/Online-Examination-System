@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Online Examination System
 
 A full-stack online MCQ examination app built with Java 17, Spring Boot, Spring Security, Thymeleaf, Spring Data JPA, and MySQL.
@@ -46,3 +47,7 @@ The app creates the `online_exam` database (if the MySQL account has permission)
 
 ## Important
 This is a learning/demo project. For a production exam platform, add email verification, password reset, admin question management, exam timers, stronger auditing, and appropriate deployment/security configuration.
+=======
+# Online-Examination-System
+Java Spring Boot and MySQL based Online Examination System
+>>>>>>> b8cd4d7501f2b3116262bf4a344b12efd0dcb2fa
