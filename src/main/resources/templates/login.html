@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Login | Exam Portal</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body class="auth-bg"><main class="auth-card"><div class="brand-mark">EX</div><h1>Welcome back</h1><p class="muted">Sign in to continue your examination</p>
+<div class="alert success" th:if="${param.registered}">Registration successful. You can now log in.</div><div class="alert" th:if="${param.error}">Invalid username or password.</div><div class="alert success" th:if="${param.logout}">You have been logged out.</div>
+<form th:action="@{/login}" method="post"><label>Username</label><input name="username" autocomplete="username" required autofocus placeholder="Enter your username"><label>Password</label><input type="password" name="password" autocomplete="current-password" required placeholder="Enter your password"><button class="btn full" type="submit">Login</button></form>
+<p class="auth-foot">New here? <a th:href="@{/register}">Create an account</a></p></main></body></html>

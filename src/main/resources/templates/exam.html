@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Examination | Exam Portal</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><nav class="navbar"><a class="nav-brand" th:href="@{/}"><span class="brand-mark small">EX</span> Exam Portal</a><a class="text-link" th:href="@{/}">← Dashboard</a></nav>
+<main class="container narrow"><header class="exam-header"><p class="eyebrow">KNOWLEDGE CHECK</p><h1>Online Examination</h1><p class="muted">Choose one answer for every question. Each correct answer gets 1 point.</p><div class="progress-label"><span id="answeredCount">0 answered</span><span th:text="|${#lists.size(questions)} questions|">10 questions</span></div><div class="progress-track"><div id="progressBar" class="progress-fill"></div></div></header>
+<form th:action="@{/exam/submit}" method="post" id="examForm"><article class="question-card" th:each="q,stat : ${questions}"><div class="question-top"><span class="question-number" th:text="|Question ${stat.count}|">Question 1</span><span class="points">1 point</span></div><h2 th:text="${q.text}">Question text</h2><div class="options">
+<label class="option"><input type="radio" th:name="|q${q.id}|" value="A"><span class="option-letter">A</span><span th:text="${q.optionA}">Option A</span></label>
+<label class="option"><input type="radio" th:name="|q${q.id}|" value="B"><span class="option-letter">B</span><span th:text="${q.optionB}">Option B</span></label>
+<label class="option"><input type="radio" th:name="|q${q.id}|" value="C"><span class="option-letter">C</span><span th:text="${q.optionC}">Option C</span></label>
+<label class="option"><input type="radio" th:name="|q${q.id}|" value="D"><span class="option-letter">D</span><span th:text="${q.optionD}">Option D</span></label>
+</div></article><div class="submit-bar"><p class="muted">Review your answers before submitting.</p><button class="btn" type="submit">Submit examination →</button></div></form></main>
+<script>
+const form=document.getElementById('examForm'), radios=[...form.querySelectorAll('input[type=radio]')];
+function updateProgress(){const groups=new Set(radios.filter(r=>r.checked).map(r=>r.name));const total=new Set(radios.map(r=>r.name)).size;document.getElementById('answeredCount').textContent=`${groups.size} of ${total} answered`;document.getElementById('progressBar').style.width=(total?groups.size/total*100:0)+'%';}
+radios.forEach(r=>r.addEventListener('change',()=>{form.querySelectorAll(`input[name="${r.name}"]`).forEach(x=>x.closest('.option').classList.toggle('selected',x.checked));updateProgress();}));
+form.addEventListener('submit',e=>{if(!confirm('Submit your answers and view your result?'))e.preventDefault();});updateProgress();
+</script></body></html>
